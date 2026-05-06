@@ -48,7 +48,7 @@ function formatRupiah(val: number) {
   return 'Rp ' + val.toLocaleString('id-ID')
 }
 
-type PaymentMethod = 'cash' | 'transfer' | 'qris'
+
 
 export default function CustomerDashboard() {
   const [categories, setCategories] = useState(MOCK_CATEGORIES)
@@ -57,7 +57,7 @@ export default function CustomerDashboard() {
   const [cartOpen, setCartOpen] = useState(false)
   const [orderSubmitted, setOrderSubmitted] = useState(false)
   const [orderCode, setOrderCode] = useState('')
-  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('cash')
+
   const [orderedItems, setOrderedItems] = useState<CartItem[]>([])
   const [orderedTotal, setOrderedTotal] = useState(0)
   const [showOrderConfirm, setShowOrderConfirm] = useState(false)
@@ -113,7 +113,6 @@ export default function CustomerDashboard() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           items: cart.map((c) => ({ menuItemId: c.id, quantity: c.quantity, notes: c.notes || undefined })),
-          paymentMethod,
           customerName: customerName.trim() || undefined,
         }),
       })
@@ -130,7 +129,6 @@ export default function CustomerDashboard() {
     if (!printWindow) return;
     const dateStr = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' })
     const timeStr = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })
-    const pmLabel = paymentMethod === 'cash' ? 'Tunai' : paymentMethod === 'transfer' ? 'Transfer Bank' : 'QRIS'
     const html = `
       <html>
         <head>
@@ -157,7 +155,7 @@ export default function CustomerDashboard() {
           <div class="flex"><span>Order:</span><span class="bold">${orderCode}</span></div>
           <div class="flex"><span>Waktu:</span><span>${dateStr} ${timeStr}</span></div>
           ${customerName.trim() ? `<div class="flex"><span>Pelanggan:</span><span class="bold">${customerName.trim()}</span></div>` : ''}
-          <div class="flex"><span>Bayar Via:</span><span>${pmLabel}</span></div>
+
           <div class="divider"></div>
           <table>
             ${orderedItems.map(item => `
@@ -188,7 +186,7 @@ export default function CustomerDashboard() {
 
   // Order Confirmation — Receipt View
   if (orderSubmitted) {
-    const pmLabel = paymentMethod === 'cash' ? 'Tunai' : paymentMethod === 'transfer' ? 'Transfer Bank' : 'QRIS'
+
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center p-6">
         <div className="bg-white rounded-2xl shadow-lg max-w-md w-full animate-scale-in overflow-hidden">
@@ -214,9 +212,8 @@ export default function CustomerDashboard() {
               <p className="text-xl font-bold text-orange-600 font-mono tracking-wide">{orderCode}</p>
             </div>
             {/* Meta */}
-            <div className="grid grid-cols-2 gap-3 text-xs mb-5">
+            <div className="text-xs mb-5">
               <div className="bg-gray-50 rounded-lg p-3"><p className="text-gray-400 mb-0.5">Tanggal</p><p className="font-medium text-gray-800">{new Date().toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'})}</p></div>
-              <div className="bg-gray-50 rounded-lg p-3"><p className="text-gray-400 mb-0.5">Pembayaran</p><p className="font-medium text-gray-800">{pmLabel}</p></div>
             </div>
             {/* Items */}
             <div className="border-t border-dashed border-gray-200 pt-4 mb-4">
@@ -241,7 +238,7 @@ export default function CustomerDashboard() {
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" /></svg>
                 Cetak Struk
               </button>
-              <button onClick={() => { setOrderSubmitted(false); setPaymentMethod('cash'); setCustomerName('') }} className="w-full py-3 bg-orange-500 hover:bg-orange-600 text-white font-semibold rounded-xl transition-colors">Pesan Lagi</button>
+              <button onClick={() => { setOrderSubmitted(false); setCustomerName('') }} className="w-full py-3 bg-orange-500 hover:bg-orange-600 text-white font-semibold rounded-xl transition-colors">Pesan Lagi</button>
             </div>
           </div>
           {/* Receipt Footer */}
@@ -433,20 +430,7 @@ export default function CustomerDashboard() {
             {/* Cart Footer */}
             {cart.length > 0 && (
               <div className="border-t border-gray-100 p-6 space-y-4">
-                {/* Payment Method */}
-                <div>
-                  <p className="text-xs font-medium text-gray-500 uppercase tracking-wider mb-2">Metode Pembayaran</p>
-                  <div className="grid grid-cols-3 gap-2">
-                    {([['cash','💵','Tunai'],['transfer','🏦','Transfer'],['qris','📱','QRIS']] as const).map(([val,icon,label]) => (
-                      <button key={val} onClick={() => setPaymentMethod(val)}
-                        className={`py-2.5 rounded-lg text-xs font-medium border transition-all ${
-                          paymentMethod === val ? 'bg-orange-50 border-orange-400 text-orange-700' : 'bg-white border-gray-200 text-gray-600 hover:border-orange-300'
-                        }`}>
-                        <span className="block text-base mb-0.5">{icon}</span>{label}
-                      </button>
-                    ))}
-                  </div>
-                </div>
+
                 <div className="pt-1">
                   <label className="block text-xs font-bold text-gray-600 uppercase tracking-wider mb-2">Nama Pemesan / Meja <span className="text-red-500">*</span></label>
                   <input value={customerName} onChange={(e)=>setCustomerName(e.target.value)} placeholder="Contoh: Budi atau Meja 5" className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-orange-500 focus:bg-white transition-all"/>
@@ -457,7 +441,7 @@ export default function CustomerDashboard() {
                 </div>
                 <button disabled={!customerName.trim()} onClick={() => setShowOrderConfirm(true)}
                   className="w-full py-3.5 bg-orange-500 hover:bg-orange-600 disabled:bg-gray-400 disabled:text-gray-100 disabled:cursor-not-allowed text-white font-semibold rounded-xl transition-colors active:scale-[0.98] shadow-sm"
-                  id="checkout-btn">Pesan Sekarang — {paymentMethod === 'cash' ? 'Tunai' : paymentMethod === 'transfer' ? 'Transfer' : 'QRIS'}
+                  id="checkout-btn">Pesan Sekarang
                 </button>
               </div>
             )}
@@ -488,12 +472,8 @@ export default function CustomerDashboard() {
             ))}
           </div>
 
-          {/* Payment Method & Total */}
+          {/* Total */}
           <div className="bg-white rounded-xl border-2 border-orange-300 p-4">
-            <div className="flex justify-between items-center mb-2">
-              <span className="text-xs font-bold text-gray-500 uppercase tracking-wider">Pembayaran</span>
-              <span className="text-sm font-semibold text-gray-900">{paymentMethod === 'cash' ? '💵 Tunai' : paymentMethod === 'transfer' ? '🏦 Transfer' : '📱 QRIS'}</span>
-            </div>
             <div className="flex justify-between items-center">
               <span className="text-xs font-bold text-gray-500 uppercase tracking-wider">Total</span>
               <span className="text-xl font-black text-orange-600">{formatRupiah(cartTotal)}</span>
