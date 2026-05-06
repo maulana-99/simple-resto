@@ -1,0 +1,405 @@
+
+<style>
+:root {
+  --or-500: #F97316;
+  --or-600: #EA580C;
+  --or-400: #FB923C;
+  --or-50: #FFF7ED;
+  --or-100: #FFEDD5;
+  --dk-900: #111827;
+  --dk-800: #1F2937;
+  --dk-700: #374151;
+  --dk-500: #6B7280;
+  --dk-300: #D1D5DB;
+  --dk-100: #F3F4F6;
+  --dk-50:  #F9FAFB;
+  --white: #FFFFFF;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', system-ui, sans-serif; }
+body { color: var(--dk-900); }
+
+.sec { padding: 2rem 0; border-bottom: 1px solid var(--dk-100); }
+.sec:last-child { border-bottom: none; }
+.sec-label { font-size: 10px; font-weight: 600; letter-spacing: 0.12em; color: var(--dk-500); text-transform: uppercase; margin-bottom: 1.2rem; }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+
+/* ── COLOR PALETTE ── */
+.swatch { border-radius: var(--radius-md); padding: 1rem 0.75rem; }
+.swatch span { font-size: 11px; font-weight: 600; display: block; margin-top: 8px; }
+.swatch small { font-size: 10px; opacity: 0.7; display: block; }
+
+/* ── TYPOGRAPHY ── */
+.typo-row { padding: 6px 0; border-bottom: 1px solid var(--dk-100); display: flex; align-items: baseline; gap: 16px; }
+.typo-row:last-child { border-bottom: none; }
+.typo-meta { font-size: 11px; color: var(--dk-500); min-width: 120px; }
+
+/* ── BUTTONS ── */
+.btn { display: inline-flex; align-items: center; gap: 6px; border-radius: var(--radius-md); font-weight: 500; cursor: pointer; transition: all 0.18s ease; border: none; }
+.btn-sm { font-size: 13px; padding: 6px 14px; }
+.btn-md { font-size: 14px; padding: 9px 20px; }
+.btn-lg { font-size: 15px; padding: 11px 28px; }
+.btn-primary { background: var(--or-500); color: #fff; }
+.btn-primary:hover { background: var(--or-600); }
+.btn-outline { background: transparent; color: var(--or-500); border: 1.5px solid var(--or-500); }
+.btn-outline:hover { background: var(--or-50); }
+.btn-ghost { background: transparent; color: var(--dk-700); border: 1.5px solid var(--dk-300); }
+.btn-ghost:hover { background: var(--dk-50); }
+.btn-danger { background: #EF4444; color: #fff; }
+.btn-danger:hover { background: #DC2626; }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.badge { display: inline-flex; align-items: center; gap: 4px; border-radius: 999px; font-size: 11px; font-weight: 600; padding: 3px 10px; }
+.badge-orange { background: var(--or-100); color: var(--or-600); }
+.badge-green { background: #DCFCE7; color: #15803D; }
+.badge-red { background: #FEE2E2; color: #B91C1C; }
+.badge-gray { background: var(--dk-100); color: var(--dk-700); }
+.badge-blue { background: #DBEAFE; color: #1D4ED8; }
+
+/* ── CARDS ── */
+.card { background: var(--white); border: 1px solid var(--dk-200, #E5E7EB); border-radius: var(--radius-lg); padding: 1.25rem; }
+.card-accent { border-left: 3px solid var(--or-500); }
+
+/* ── FORMS ── */
+.form-group { display: flex; flex-direction: column; gap: 5px; }
+.form-label { font-size: 13px; font-weight: 500; color: var(--dk-700); }
+.form-input { border: 1.5px solid var(--dk-300); border-radius: var(--radius-md); padding: 9px 12px; font-size: 14px; color: var(--dk-900); outline: none; background: var(--white); transition: border 0.15s; width: 100%; }
+.form-input:focus { border-color: var(--or-500); box-shadow: 0 0 0 3px var(--or-100); }
+.form-input::placeholder { color: var(--dk-300); }
+.form-input.error { border-color: #EF4444; }
+.form-help { font-size: 12px; color: var(--dk-500); }
+.form-error { font-size: 12px; color: #EF4444; }
+select.form-input { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236B7280' d='M6 8L1 3h10z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; }
+
+/* ── NAVBAR ── */
+.navbar { background: var(--dk-900); border-radius: var(--radius-lg); padding: 0 1.25rem; display: flex; align-items: center; height: 52px; gap: 0; }
+.nav-brand { font-weight: 700; font-size: 16px; color: var(--white); margin-right: auto; display: flex; align-items: center; gap: 8px; }
+.nav-dot { width: 8px; height: 8px; background: var(--or-500); border-radius: 50%; }
+.nav-links { display: flex; align-items: center; gap: 2px; }
+.nav-link { font-size: 13px; font-weight: 500; color: var(--dk-300); padding: 6px 12px; border-radius: var(--radius-sm); cursor: pointer; transition: all 0.15s; }
+.nav-link:hover { color: var(--white); background: rgba(255,255,255,0.06); }
+.nav-link.active { color: var(--or-400); background: rgba(249,115,22,0.12); }
+.nav-avatar { width: 30px; height: 30px; background: var(--or-500); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: #fff; margin-left: 12px; }
+
+/* ── TABLE ── */
+.table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.table th { text-align: left; padding: 10px 12px; font-size: 11px; font-weight: 600; color: var(--dk-500); text-transform: uppercase; letter-spacing: 0.06em; border-bottom: 1.5px solid var(--dk-100); background: var(--dk-50); }
+.table td { padding: 11px 12px; border-bottom: 1px solid var(--dk-100); color: var(--dk-800); }
+.table tr:last-child td { border-bottom: none; }
+.table tr:hover td { background: var(--or-50); }
+.table th:first-child, .table td:first-child { border-radius: var(--radius-sm) 0 0 var(--radius-sm); }
+.table th:last-child, .table td:last-child { border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+
+/* ── STAT CARD ── */
+.stat { background: var(--dk-50); border-radius: var(--radius-md); padding: 1rem; }
+.stat-label { font-size: 12px; color: var(--dk-500); font-weight: 500; margin-bottom: 4px; }
+.stat-val { font-size: 22px; font-weight: 600; color: var(--dk-900); }
+.stat-delta { font-size: 11px; margin-top: 4px; }
+.delta-up { color: #16A34A; }
+.delta-dn { color: #DC2626; }
+
+/* ── SIDEBAR ── */
+.sidebar-wrap { display: flex; gap: 0; background: var(--white); border: 1px solid #E5E7EB; border-radius: var(--radius-lg); overflow: hidden; min-height: 320px; }
+.sidebar { width: 160px; background: var(--dk-900); padding: 1rem 0.75rem; flex-shrink: 0; }
+.sidebar-brand { font-size: 14px; font-weight: 700; color: #fff; display: flex; align-items: center; gap: 6px; margin-bottom: 1.5rem; padding: 0 0.25rem; }
+.sidebar-item { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 500; color: var(--dk-400, #9CA3AF); cursor: pointer; transition: all 0.15s; margin-bottom: 2px; }
+.sidebar-item:hover { color: #fff; background: rgba(255,255,255,0.07); }
+.sidebar-item.active { color: var(--or-400); background: rgba(249,115,22,0.13); }
+.sidebar-icon { width: 14px; height: 14px; border-radius: 3px; flex-shrink: 0; }
+.sidebar-content { flex: 1; padding: 1.25rem; }
+.dash-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 1rem; }
+.dash-stat { background: var(--dk-50); border-radius: var(--radius-md); padding: 0.75rem; }
+.dash-label { font-size: 11px; color: var(--dk-500); margin-bottom: 3px; }
+.dash-val { font-size: 18px; font-weight: 600; color: var(--dk-900); }
+.dash-sub { font-size: 10px; margin-top: 2px; color: #16A34A; }
+
+/* ── SPACING SCALE ── */
+.space-row { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.space-bar { background: var(--or-400); border-radius: 3px; height: 14px; }
+.space-label { font-size: 12px; color: var(--dk-700); min-width: 80px; }
+.space-val { font-size: 12px; color: var(--dk-500); }
+
+/* ── MODAL ── */
+.modal-wrap { background: rgba(17,24,39,0.55); border-radius: var(--radius-lg); padding: 2rem; display: flex; align-items: center; justify-content: center; min-height: 240px; }
+.modal { background: var(--white); border-radius: var(--radius-lg); padding: 1.5rem; width: 100%; max-width: 380px; border: 1px solid #E5E7EB; }
+.modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+.modal-title { font-size: 15px; font-weight: 600; color: var(--dk-900); }
+.modal-close { width: 26px; height: 26px; border-radius: 50%; background: var(--dk-100); border: none; cursor: pointer; font-size: 14px; color: var(--dk-500); display: flex; align-items: center; justify-content: center; }
+.modal-body { font-size: 13px; color: var(--dk-500); line-height: 1.6; margin-bottom: 1.25rem; }
+.modal-footer { display: flex; gap: 8px; justify-content: flex-end; }
+</style>
+
+<div style="padding: 1.5rem 0;">
+
+<div style="margin-bottom: 2rem;">
+  <p style="font-size: 22px; font-weight: 600; color: var(--dk-900);">Design System</p>
+  <p style="font-size: 14px; color: var(--dk-500); margin-top: 4px;">Orange · White · Black — Modern Minimalist</p>
+</div>
+
+<!-- COLORS -->
+<div class="sec">
+  <p class="sec-label">Color Palette</p>
+  <div style="margin-bottom: 10px;">
+    <p style="font-size: 11px; color: var(--dk-500); margin-bottom: 8px; font-weight: 500;">PRIMARY — Orange</p>
+    <div style="display: flex; gap: 6px;">
+      <div class="swatch" style="background: #FFF7ED; border: 1px solid #E5E7EB; flex: 1;"><span style="color:#EA580C;">50</span><small style="color:#9CA3AF;">#FFF7ED</small></div>
+      <div class="swatch" style="background: #FFEDD5; flex: 1;"><span style="color:#EA580C;">100</span><small style="color:#C2410C;">#FFEDD5</small></div>
+      <div class="swatch" style="background: #FB923C; flex: 1;"><span style="color:#fff;">400</span><small style="color:#fff8f5;">#FB923C</small></div>
+      <div class="swatch" style="background: #F97316; flex: 1;"><span style="color:#fff;">500 ★</span><small style="color:#fff8f5;">#F97316</small></div>
+      <div class="swatch" style="background: #EA580C; flex: 1;"><span style="color:#fff;">600</span><small style="color:#fff8f5;">#EA580C</small></div>
+      <div class="swatch" style="background: #9A3412; flex: 1;"><span style="color:#fff;">800</span><small style="color:#ffddd0;">#9A3412</small></div>
+    </div>
+  </div>
+  <div>
+    <p style="font-size: 11px; color: var(--dk-500); margin-bottom: 8px; font-weight: 500;">NEUTRAL — Dark / Gray</p>
+    <div style="display: flex; gap: 6px;">
+      <div class="swatch" style="background: #F9FAFB; border: 1px solid #E5E7EB; flex: 1;"><span style="color:#374151;">50</span><small style="color:#9CA3AF;">#F9FAFB</small></div>
+      <div class="swatch" style="background: #F3F4F6; border: 1px solid #E5E7EB; flex: 1;"><span style="color:#374151;">100</span><small style="color:#6B7280;">#F3F4F6</small></div>
+      <div class="swatch" style="background: #D1D5DB; flex: 1;"><span style="color:#374151;">300</span><small style="color:#374151;">#D1D5DB</small></div>
+      <div class="swatch" style="background: #6B7280; flex: 1;"><span style="color:#fff;">500</span><small style="color:#f3f4f6;">#6B7280</small></div>
+      <div class="swatch" style="background: #1F2937; flex: 1;"><span style="color:#fff;">800</span><small style="color:#d1d5db;">#1F2937</small></div>
+      <div class="swatch" style="background: #111827; flex: 1;"><span style="color:#fff;">900 ★</span><small style="color:#d1d5db;">#111827</small></div>
+    </div>
+  </div>
+</div>
+
+<!-- TYPOGRAPHY -->
+<div class="sec">
+  <p class="sec-label">Typography — Inter</p>
+  <div class="typo-row"><span class="typo-meta">H1 · 28px · 600</span><span style="font-size:28px;font-weight:600;color:var(--dk-900);">Judul Halaman</span></div>
+  <div class="typo-row"><span class="typo-meta">H2 · 22px · 600</span><span style="font-size:22px;font-weight:600;color:var(--dk-900);">Judul Seksi</span></div>
+  <div class="typo-row"><span class="typo-meta">H3 · 18px · 500</span><span style="font-size:18px;font-weight:500;color:var(--dk-800);">Sub-judul Komponen</span></div>
+  <div class="typo-row"><span class="typo-meta">Body · 15px · 400</span><span style="font-size:15px;color:var(--dk-700);line-height:1.6;">Teks konten utama, mudah dibaca dalam jangka panjang.</span></div>
+  <div class="typo-row"><span class="typo-meta">Small · 13px · 400</span><span style="font-size:13px;color:var(--dk-500);">Label, metadata, teks pendukung</span></div>
+  <div class="typo-row"><span class="typo-meta">Caption · 11px · 500</span><span style="font-size:11px;font-weight:600;color:var(--dk-500);letter-spacing:0.08em;text-transform:uppercase;">UPPERCASE LABEL</span></div>
+  <div class="typo-row"><span class="typo-meta">Link · orange</span><span style="font-size:15px;color:var(--or-500);text-decoration:underline;text-underline-offset:3px;cursor:pointer;">Tautan aktif</span></div>
+</div>
+
+<!-- BUTTONS & BADGES -->
+<div class="sec">
+  <p class="sec-label">Buttons</p>
+  <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px;">
+    <button class="btn btn-primary btn-lg">Pesan Sekarang</button>
+    <button class="btn btn-primary btn-md">Konfirmasi</button>
+    <button class="btn btn-primary btn-sm">Simpan</button>
+  </div>
+  <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px;">
+    <button class="btn btn-outline btn-lg">Lihat Detail</button>
+    <button class="btn btn-outline btn-md">Edit</button>
+    <button class="btn btn-ghost btn-md">Batal</button>
+    <button class="btn btn-danger btn-md">Hapus</button>
+  </div>
+  <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+    <button class="btn btn-primary btn-md" disabled>Disabled</button>
+    <button class="btn btn-outline btn-md" disabled>Disabled</button>
+  </div>
+
+  <p class="sec-label" style="margin-top: 1.5rem;">Badges / Status</p>
+  <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+    <span class="badge badge-orange">Pending</span>
+    <span class="badge badge-blue">Confirmed</span>
+    <span class="badge badge-orange" style="background:#FEF9C3;color:#A16207;">Preparing</span>
+    <span class="badge badge-green">Ready</span>
+    <span class="badge badge-gray">Completed</span>
+    <span class="badge badge-red">Cancelled</span>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<div class="sec">
+  <p class="sec-label">Navbar — Dark</p>
+  <div class="navbar">
+    <div class="nav-brand"><div class="nav-dot"></div>RestoApp</div>
+    <div class="nav-links">
+      <div class="nav-link">Menu</div>
+      <div class="nav-link active">Pesanan</div>
+      <div class="nav-link">Dapur</div>
+      <div class="nav-link">Laporan</div>
+    </div>
+    <div class="nav-avatar">KS</div>
+  </div>
+</div>
+
+<!-- DASHBOARD EXAMPLE -->
+<div class="sec">
+  <p class="sec-label">Contoh Halaman — Dashboard Kasir</p>
+  <div class="sidebar-wrap">
+    <div class="sidebar">
+      <div class="sidebar-brand"><div class="nav-dot"></div>Resto</div>
+      <div class="sidebar-item active">
+        <div class="sidebar-icon" style="background:rgba(249,115,22,0.25);"></div>Dashboard
+      </div>
+      <div class="sidebar-item">
+        <div class="sidebar-icon" style="background:rgba(255,255,255,0.08);"></div>Pesanan
+      </div>
+      <div class="sidebar-item">
+        <div class="sidebar-icon" style="background:rgba(255,255,255,0.08);"></div>Menu
+      </div>
+      <div class="sidebar-item">
+        <div class="sidebar-icon" style="background:rgba(255,255,255,0.08);"></div>Pembayaran
+      </div>
+      <div class="sidebar-item" style="margin-top: auto;">
+        <div class="sidebar-icon" style="background:rgba(255,255,255,0.08);"></div>Keluar
+      </div>
+    </div>
+    <div class="sidebar-content">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
+        <div>
+          <p style="font-size:15px;font-weight:600;color:var(--dk-900);">Dashboard</p>
+          <p style="font-size:12px;color:var(--dk-500);">Senin, 28 April 2026</p>
+        </div>
+        <button class="btn btn-primary btn-sm">+ Pesanan Baru</button>
+      </div>
+      <div class="dash-grid">
+        <div class="dash-stat">
+          <p class="dash-label">Pesanan Hari Ini</p>
+          <p class="dash-val">42</p>
+          <p class="dash-sub">+12% dari kemarin</p>
+        </div>
+        <div class="dash-stat">
+          <p class="dash-label">Pendapatan</p>
+          <p class="dash-val" style="font-size:15px;">Rp 3,2jt</p>
+          <p class="dash-sub">+8% dari kemarin</p>
+        </div>
+        <div class="dash-stat">
+          <p class="dash-label">Antrian Aktif</p>
+          <p class="dash-val" style="color:var(--or-500);">7</p>
+          <p class="dash-sub" style="color:#9CA3AF;">3 preparing</p>
+        </div>
+      </div>
+      <div style="background:var(--white);border:1px solid #E5E7EB;border-radius:var(--radius-md);overflow:hidden;">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Kode</th><th>Item</th><th>Status</th><th>Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="font-weight:600;color:var(--or-500);">#A-041</td>
+              <td style="color:var(--dk-600,#4B5563);">Nasi Goreng, Es Teh</td>
+              <td><span class="badge badge-orange" style="background:#FEF9C3;color:#A16207;">Preparing</span></td>
+              <td style="font-weight:500;">Rp 45.000</td>
+            </tr>
+            <tr>
+              <td style="font-weight:600;color:var(--or-500);">#A-040</td>
+              <td style="color:var(--dk-600,#4B5563);">Soto Ayam, Jus Jeruk</td>
+              <td><span class="badge badge-green">Ready</span></td>
+              <td style="font-weight:500;">Rp 38.000</td>
+            </tr>
+            <tr>
+              <td style="font-weight:600;color:var(--or-500);">#A-039</td>
+              <td style="color:var(--dk-600,#4B5563);">Mie Ayam</td>
+              <td><span class="badge badge-blue">Confirmed</span></td>
+              <td style="font-weight:500;">Rp 25.000</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FORM -->
+<div class="sec">
+  <p class="sec-label">Form Components</p>
+  <div class="card" style="max-width: 480px;">
+    <p style="font-size:16px;font-weight:600;color:var(--dk-900);margin-bottom:1.25rem;">Tambah Pesanan Manual</p>
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <div class="form-group">
+        <label class="form-label">Nama Pelanggan</label>
+        <input class="form-input" type="text" placeholder="Masukkan nama..." />
+        <span class="form-help">Opsional, untuk catatan internal</span>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Metode Pembayaran</label>
+        <select class="form-input">
+          <option>Tunai</option>
+          <option>Kartu Debit/Kredit</option>
+          <option>QRIS</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Catatan Pesanan</label>
+        <input class="form-input error" type="text" placeholder="Contoh: tidak pedas..." value="tidak suka bawang" />
+        <span class="form-error">Catatan terlalu panjang (max 100 karakter)</span>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:4px;">
+        <button class="btn btn-ghost btn-md">Batal</button>
+        <button class="btn btn-primary btn-md">Buat Pesanan</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="sec">
+  <p class="sec-label">Modal — Konfirmasi Cancel</p>
+  <div class="modal-wrap">
+    <div class="modal">
+      <div class="modal-header">
+        <p class="modal-title">Batalkan Pesanan?</p>
+        <button class="modal-close">✕</button>
+      </div>
+      <div class="modal-body">
+        Pesanan <strong style="color:var(--dk-900);">#A-041</strong> akan dibatalkan secara permanen. Tindakan ini tidak dapat diurungkan.
+      </div>
+      <div style="background:var(--dk-50);border-radius:var(--radius-md);padding:10px 12px;margin-bottom:1.25rem;">
+        <label class="form-label" style="font-size:12px;margin-bottom:6px;display:block;">Alasan pembatalan</label>
+        <input class="form-input" type="text" placeholder="Contoh: pelanggan berubah pikiran" style="font-size:13px;padding:8px 10px;" />
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost btn-sm">Tidak, kembali</button>
+        <button class="btn btn-danger btn-sm">Ya, batalkan</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SPACING -->
+<div class="sec">
+  <p class="sec-label">Spacing Scale</p>
+  <div>
+    <div class="space-row"><span class="space-label">xs — 4px</span><div class="space-bar" style="width:4px;"></div><span class="space-val">padding-xs, gap icon</span></div>
+    <div class="space-row"><span class="space-label">sm — 8px</span><div class="space-bar" style="width:8px;"></div><span class="space-val">gap kecil, icon margin</span></div>
+    <div class="space-row"><span class="space-label">md — 12px</span><div class="space-bar" style="width:12px;"></div><span class="space-val">gap komponen</span></div>
+    <div class="space-row"><span class="space-label">lg — 16px</span><div class="space-bar" style="width:16px;"></div><span class="space-val">padding card, section gap</span></div>
+    <div class="space-row"><span class="space-label">xl — 24px</span><div class="space-bar" style="width:24px;"></div><span class="space-val">section padding</span></div>
+    <div class="space-row"><span class="space-label">2xl — 32px</span><div class="space-bar" style="width:32px;"></div><span class="space-val">antar section besar</span></div>
+    <div class="space-row"><span class="space-label">3xl — 48px</span><div class="space-bar" style="width:48px;"></div><span class="space-val">page margin, hero section</span></div>
+  </div>
+</div>
+
+<!-- BORDER RADIUS -->
+<div class="sec">
+  <p class="sec-label">Border Radius</p>
+  <div style="display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap;">
+    <div style="text-align:center;">
+      <div style="width:48px;height:48px;background:var(--or-100);border:1.5px solid var(--or-400);border-radius:4px;margin:0 auto 6px;"></div>
+      <p style="font-size:11px;color:var(--dk-500);">sm · 4px</p>
+    </div>
+    <div style="text-align:center;">
+      <div style="width:48px;height:48px;background:var(--or-100);border:1.5px solid var(--or-400);border-radius:6px;margin:0 auto 6px;"></div>
+      <p style="font-size:11px;color:var(--dk-500);">md · 6px</p>
+    </div>
+    <div style="text-align:center;">
+      <div style="width:48px;height:48px;background:var(--or-100);border:1.5px solid var(--or-400);border-radius:8px;margin:0 auto 6px;"></div>
+      <p style="font-size:11px;color:var(--dk-500);">base · 8px</p>
+    </div>
+    <div style="text-align:center;">
+      <div style="width:48px;height:48px;background:var(--or-100);border:1.5px solid var(--or-400);border-radius:12px;margin:0 auto 6px;"></div>
+      <p style="font-size:11px;color:var(--dk-500);">lg · 12px</p>
+    </div>
+    <div style="text-align:center;">
+      <div style="width:48px;height:48px;background:var(--or-100);border:1.5px solid var(--or-400);border-radius:999px;margin:0 auto 6px;"></div>
+      <p style="font-size:11px;color:var(--dk-500);">pill · ∞</p>
+    </div>
+  </div>
+</div>
+
+</div>
